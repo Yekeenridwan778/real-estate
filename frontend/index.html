@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teefect Real Estate</title>
+<style>
+/* ===== GLOBAL STYLES ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: #f9f9f9;
+  scroll-behavior: smooth;
+  color: #222;
+}
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 123, 255, 0.95);
+  padding: 0.8rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: #fff;
+  color: #007bff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+/* ===== HERO SECTION ===== */
+#home {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.4),
+      rgba(0, 0, 0, 0.7)
+    ),
+    url("img/home-bg.jpg") center/cover no-repeat;
+  z-index: 1;
+}
+
+/* Animated circles background */
+#home::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(255,255,255,0.15), transparent 40%);
+  animation: moveBg 12s linear infinite alternate;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+@keyframes moveBg {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(10%, 10%) rotate(10deg); }
+}
+
+#home .home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 1rem;
+  animation: fadeInUp 1.2s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#home h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+#home p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+#home a {
+  display: inline-block;
+  padding: 0.9rem 1.7rem;
+  background: #007bff;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0, 123, 255, 0.4);
+}
+
+#home a:hover {
+  background: white;
+  color: #007bff;
+  transform: translateY(-2px);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #007bff;
+}
+
+section p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #444;
+}
+
+section:nth-child(even) {
+  background: #f1f5ff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+  #home h2 {
+    font-size: 2rem;
+  }
+  #home p {
+    font-size: 1rem;
+  }
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  header {
+    flex-direction: column;
+  }
+  header h1 {
+    margin-bottom: 0.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Teefect</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="properties.html">Properties</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="home-content">
+    <h2>Welcome to Teefect Real Estate</h2>
+    <p>Your dream property awaits! Explore the finest homes and commercial spaces in Lagos, Nigeria.</p>
+    <a href="properties.html">View Properties</a>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section id="why">
+  <h2>Why Choose Teefect</h2>
+  <p>We provide verified properties, personalized services, and the easiest way to contact sellers directly via Call, Email, or WhatsApp.</p>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <h2>Our Services</h2>
+  <p>Residential, Commercial, and Office Spaces all in one place. Browse, Enquire, and Buy with confidence.</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Teefect Real Estate. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

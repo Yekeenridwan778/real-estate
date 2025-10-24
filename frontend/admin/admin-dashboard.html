@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Teefect</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+header {
+  background: #007BFF;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+section {
+  padding: 1rem 2rem;
+}
+h2 {
+  color: #007BFF;
+}
+
+/* Add Property Form */
+form {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  background: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: #0056b3; }
+
+/* Property List */
+.property-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.card h3 { margin: 0.5rem 0; color: #007BFF; }
+.card p { margin: 0; color: #555; }
+.delete-btn {
+  background: red;
+  margin-top: 0.5rem;
+}
+.preview-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.preview-images img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Admin Dashboard - Teefect Real Estate</h1>
+</header>
+
+<section>
+  <h2>Add New Property</h2>
+  <form id="addForm">
+    <input type="text" id="name" placeholder="Property Name" required>
+    <input type="text" id="price" placeholder="Price (e.g. ₦120,000,000)" required>
+    <input type="text" id="location" placeholder="Location" required>
+
+    <!-- ✅ Multiple image upload -->
+    <input type="file" id="imageFiles" accept="image/*" multiple>
+    <div id="preview" class="preview-images"></div>
+
+    <button type="submit">Add Property</button>
+  </form>
+
+  <h2>Existing Properties</h2>
+  <div id="propertyList" class="property-list"></div>
+</section>
+
+<script>
+let uploadedImages = [];
+
+document.getElementById("imageFiles").addEventListener("change", (e) => {
+  const preview = document.getElementById("preview");
+  preview.innerHTML = "";
+  uploadedImages = [];
+  [...e.target.files].forEach((file) => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      uploadedImages.push(ev.target.result); // Base64 data URL
+      const img = document.createElement("img");
+      img.src = ev.target.result;
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+async function loadProperties() {
+  try {
+    const res = await fetch("/api/properties");
+    const properties = await res.json();
+    const list = document.getElementById("propertyList");
+    list.innerHTML = "";
+    properties.forEach(p => {
+      const firstImage = p.images && p.images.length > 0 ? p.images[0] : "images/no-image.jpg";
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <img src="${firstImage}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p><strong>Price:</strong> ${p.price}</p>
+        <p><strong>Location:</strong> ${p.location}</p>
+        <button class="delete-btn" onclick="deleteProperty(${p.id})">Delete</button>
+      `;
+      list.appendChild(div);
+    });
+  } catch (err) {
+    console.error("Error loading properties:", err);
+  }
+}
+
+document.getElementById("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const newProperty = {
+    id: Date.now(),
+    name: document.getElementById("name").value,
+    price: document.getElementById("price").value,
+    location: document.getElementById("location").value,
+    images: uploadedImages // now real uploaded files (base64)
+  };
+
+  await fetch("/api/properties/add", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newProperty)
+  });
+
+  alert("Property added successfully!");
+  loadProperties();
+  e.target.reset();
+  document.getElementById("preview").innerHTML = "";
+  uploadedImages = [];
+});
+
+async function deleteProperty(id) {
+  if (confirm("Are you sure you want to delete this property?")) {
+    await fetch("/api/properties/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id })
+    });
+    alert("Property deleted!");
+    loadProperties();
+  }
+}
+
+loadProperties();
+</script>
+
+</body>
+</html>
